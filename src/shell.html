@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SusunPotong · Rencana potong batang</title><style>/*STYLE*/</style></head>
+<body>
+<header class="head"><div class="brand"><span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18v5H3zM3 15h18v4H3zM8 6v5m7-5v5m-4 4v4"/></svg></span><div><h1>SusunPotong</h1><p>Rencana pemotongan batang</p></div></div><button id="export" type="button" disabled>Unduh CSV</button></header>
+<main>
+<section class="intro" aria-labelledby="question"><div><h2 id="question">Berapa batang yang perlu disiapkan?</h2><p>Susun ukuran potongan dan sisakan lebar mata gergaji di setiap potong.</p></div><button id="sample" type="button">Coba Contoh</button></section>
+<div class="work">
+<form id="form" class="panel setup" novalidate aria-labelledby="settings">
+<h2 id="settings">Ukuran bahan dan kebutuhan</h2>
+<div class="inputs"><div><label for="stock">Batang (mm)</label><input id="stock" type="number" value="1000" min="10" max="20000" required></div><div><label for="kerf">Mata gergaji (mm)</label><input id="kerf" type="number" value="3" min="0" max="30" required></div></div>
+<label for="pieces">Daftar potong</label><p id="format">Satu baris per ukuran, dalam format <code>Nama;Panjang mm;Jumlah</code>.</p>
+<textarea id="pieces" rows="6" maxlength="3000" aria-describedby="format" required placeholder="Kaki depan;597;1"></textarea>
+<button class="primary" id="run" type="submit">Susun potongan</button>
+<p id="notice" role="status">Isi daftar potong atau gunakan contoh sintetis.</p>
+</form>
+<section class="panel output" aria-labelledby="result-title"><div class="result-head"><div><h2 id="result-title">Rencana potong</h2><p id="context">Batang yang dipakai, urutan potongan, dan panjang sisa.</p></div></div>
+<div class="empty" id="empty"><strong>Belum ada rencana</strong><p>Klik Coba Contoh untuk melihat enam potongan komponen furnitur pada batang 1.000 mm.</p></div>
+<div id="results" hidden>
+<div class="report"><strong id="headline"></strong><p id="proof"></p></div>
+<dl class="totals"><div><dt>Panjang komponen</dt><dd id="total-pieces"></dd></div><div><dt>Jatah gergaji</dt><dd id="total-kerf"></dd></div><div><dt>Sisa batang</dt><dd id="total-left"></dd></div></dl>
+<p class="legend"><span><i class="piece-color"></i> Potongan</span><span><i class="kerf-color"></i> Mata gergaji</span><span><i class="left-color"></i> Sisa</span></p>
+<ol id="plans" aria-label="Peta pemotongan per batang"></ol>
+</div>
+</section>
+</div>
+</main>
+<footer>Model satu dimensi · Ukuran potong, mata gergaji, dan sisa dihitung dalam milimeter.</footer>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

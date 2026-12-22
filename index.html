@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SusunPotong · Rencana potong batang</title><style>:root{color-scheme:light;--ink:#272c27;--muted:#535951;--paper:#f4f2e9;--white:#fffefa;--line:#d8d7ca;--green:#31584a;--soft:#e8efe0;--blue:#407373;--rust:#972e21;font:15px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink)}
+h1,h2,p,dl,dd{margin:0}h2{font-size:1.05rem;line-height:1.2}p,dt{color:var(--muted)}
+button,input,textarea,summary{font:inherit}
+button,input,textarea{min-height:40px;border:1px solid #9da799;border-radius:5px;background:var(--white);color:var(--ink);padding:7px 10px}
+button{font-weight:680;cursor:pointer;transition:background .14s}
+button:hover:not(:disabled){background:#edf1dd}
+button:active:not(:disabled){background:#e4eacb}
+button:disabled,input:disabled,textarea:disabled{background:#eceee6;color:#596159;border-color:#ced2c7;cursor:default}
+:focus-visible{outline:3px solid #2d725b;outline-offset:3px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#25372e;color:#f8fbf0;padding:13px max(24px,calc((100vw - 1240px)/2))}
+.head :focus-visible{outline-color:#d2f0bb}
+.brand{display:flex;align-items:center;gap:11px}.brand>span{display:grid;place-items:center;width:43px;height:43px;border:1px solid #7a8c76;border-radius:7px;color:#d9efbd}
+.brand h1{font-size:1.36rem;letter-spacing:-.025em;line-height:1.13}.brand p{font-size:.82rem;color:#cfdec9;margin-top:2px}
+.head button,.intro button{white-space:nowrap}
+main,footer{width:calc(100% - 48px);max-width:1240px;margin-inline:auto}
+.intro{display:flex;justify-content:space-between;gap:13px;align-items:end;margin:22px 0 14px}.intro h2{font-size:clamp(1.25rem,2.7vw,1.9rem);letter-spacing:-.038em}.intro p{margin-top:5px}
+#sample{background:#edf1db;border-color:#99a68c}
+.work{display:grid;grid-template-columns:minmax(270px,326px) minmax(0,1fr);gap:13px;align-items:start}
+.panel{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:8px}.setup{padding:14px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+label{display:block;font-size:.83rem;font-weight:670;margin:0 0 3px}input,textarea{width:100%;min-width:0}
+#format{font-size:.8rem;margin:0 0 6px;overflow-wrap:anywhere}
+code,textarea{font-family:ui-monospace,Consolas,monospace}
+textarea{display:block;resize:vertical;min-height:115px;line-height:1.46;font-size:.86rem}
+.primary{width:100%;margin-top:10px;background:var(--green);border-color:var(--green);color:#fff}
+.primary:hover:not(:disabled){background:#254838}.primary:active:not(:disabled){background:#1b3b2d}
+#notice{min-height:45px;font-size:.83rem;margin-top:8px;overflow-wrap:anywhere}
+#notice[data-kind=error]{color:#812b23;font-weight:660}
+.result-head{padding:12px 15px;border-bottom:1px solid var(--line)}.result-head p{margin-top:4px;font-size:.84rem}
+.empty{min-height:342px;display:grid;place-content:center;text-align:center;padding:16px}
+.empty p{max-width:39ch;margin-top:6px}
+.report{background:#eaf0de;border-left:4px solid #557149;padding:8px 11px;margin:10px 14px 0}
+.report strong{color:#2a4a31;font-size:1.12rem;letter-spacing:-.01em}.report p{font-size:.84rem;margin-top:2px}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.totals dt{font-size:.76rem}.totals dd{font-size:.98rem;font-weight:730;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.legend{display:flex;gap:7px 15px;flex-wrap:wrap;padding:8px 14px;font-size:.77rem}
+.legend i{display:inline-block;width:11px;height:11px;border:1px solid #4c5650;vertical-align:middle;margin-right:2px}
+.piece-color{background:var(--blue)}.kerf-color{background:#b64230}.left-color{background:#ede8d7}
+#plans{list-style:none;margin:0;padding:0 14px 10px}
+#plans li+li{border-top:1px solid #e6e2d7}
+#plans details{padding:5px 0 8px}
+summary{cursor:pointer;font-size:.87rem;font-weight:690;padding:5px 0}
+summary:hover{color:var(--green)}
+.diagram{display:flex;height:31px;overflow:hidden;border:1px solid #465952;border-radius:3px;background:#ede8d7}
+.segment{display:flex;min-width:0;align-items:center;justify-content:center;overflow:hidden;border-right:1px solid #f6f6ee;color:white;font-size:.78rem;font-weight:720;white-space:nowrap}
+.segment.even{background:#386a66}.segment.odd{background:#425b7b}.slice{background:#b64230}
+.breakdown{padding-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.breakdown span{overflow-wrap:anywhere}
+footer{padding:11px 0 17px;font-size:.79rem;color:var(--muted)}
+@media(max-width:750px){.work{grid-template-columns:1fr}.empty{min-height:210px}.intro{align-items:start}}
+@media(max-width:450px){main,footer{width:calc(100% - 24px)}.head{padding-inline:12px}.intro{flex-direction:column}.totals{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header class="head"><div class="brand"><span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18v5H3zM3 15h18v4H3zM8 6v5m7-5v5m-4 4v4"/></svg></span><div><h1>SusunPotong</h1><p>Rencana pemotongan batang</p></div></div><button id="export" type="button" disabled>Unduh CSV</button></header>
+<main>
+<section class="intro" aria-labelledby="question"><div><h2 id="question">Berapa batang yang perlu disiapkan?</h2><p>Susun ukuran potongan dan sisakan lebar mata gergaji di setiap potong.</p></div><button id="sample" type="button">Coba Contoh</button></section>
+<div class="work">
+<form id="form" class="panel setup" novalidate aria-labelledby="settings">
+<h2 id="settings">Ukuran bahan dan kebutuhan</h2>
+<div class="inputs"><div><label for="stock">Batang (mm)</label><input id="stock" type="number" value="1000" min="10" max="20000" required></div><div><label for="kerf">Mata gergaji (mm)</label><input id="kerf" type="number" value="3" min="0" max="30" required></div></div>
+<label for="pieces">Daftar potong</label><p id="format">Satu baris per ukuran, dalam format <code>Nama;Panjang mm;Jumlah</code>.</p>
+<textarea id="pieces" rows="6" maxlength="3000" aria-describedby="format" required placeholder="Kaki depan;597;1"></textarea>
+<button class="primary" id="run" type="submit">Susun potongan</button>
+<p id="notice" role="status">Isi daftar potong atau gunakan contoh sintetis.</p>
+</form>
+<section class="panel output" aria-labelledby="result-title"><div class="result-head"><div><h2 id="result-title">Rencana potong</h2><p id="context">Batang yang dipakai, urutan potongan, dan panjang sisa.</p></div></div>
+<div class="empty" id="empty"><strong>Belum ada rencana</strong><p>Klik Coba Contoh untuk melihat enam potongan komponen furnitur pada batang 1.000 mm.</p></div>
+<div id="results" hidden>
+<div class="report"><strong id="headline"></strong><p id="proof"></p></div>
+<dl class="totals"><div><dt>Panjang komponen</dt><dd id="total-pieces"></dd></div><div><dt>Jatah gergaji</dt><dd id="total-kerf"></dd></div><div><dt>Sisa batang</dt><dd id="total-left"></dd></div></dl>
+<p class="legend"><span><i class="piece-color"></i> Potongan</span><span><i class="kerf-color"></i> Mata gergaji</span><span><i class="left-color"></i> Sisa</span></p>
+<ol id="plans" aria-label="Peta pemotongan per batang"></ol>
+</div>
+</section>
+</div>
+</main>
+<footer>Model satu dimensi · Ukuran potong, mata gergaji, dan sisa dihitung dalam milimeter.</footer>
+<script type="module">const MAX_PIECES = 24;
+const SEARCH_LIMIT = 80000;
+const SAMPLE = {stock:1000, kerf:3, text:'Kaki depan;597;1\nPalang atas;497;1\nPalang bawah;297;1\nPenguat;197;3'};
+
+function integer(value, min, max) {
+  return Number.isInteger(value) && min <= value && value <= max;
+}
+function parse(stock, kerf, input) {
+  if (!integer(stock, 10, 20000)) throw new Error('Panjang batang harus 10–20.000 mm.');
+  if (!integer(kerf, 0, 30) || kerf >= stock) throw new Error('Lebar mata gergaji harus 0–30 mm dan lebih kecil dari batang.');
+  if (input.length > 3000) throw new Error('Daftar potong maksimal 3.000 karakter.');
+  const rows = input.split(/\r?\n/);
+  const pieces = [];
+  const labels = new Set();
+  for (const [index, line] of rows.entries()) {
+    if (!line.trim()) continue;
+    const row = index + 1;
+    const [label, lengthText, qtyText, extra] = line.split(';').map(value=>value.trim());
+    if (extra !== undefined || !/^[\p{L}\p{N}][\p{L}\p{M}\p{N} _().-]{0,34}$/u.test(label)
+      || !/^\d+$/.test(lengthText ?? '') || !/^\d+$/.test(qtyText ?? '')) {
+      throw new Error(`Baris ${row}: gunakan Nama;Panjang;Jumlah dengan panjang dan jumlah bilangan bulat.`);
+    }
+    const key = label.normalize('NFKC').toLowerCase();
+    if (labels.has(key)) throw new Error(`Baris ${row}: nama potongan sudah dipakai.`);
+    labels.add(key);
+    const length = Number(lengthText);
+    const qty = Number(qtyText);
+    if (!integer(length, 1, stock - kerf)) throw new Error(`Baris ${row}: panjang + mata gergaji harus muat di satu batang.`);
+    if (!integer(qty, 1, MAX_PIECES) || pieces.length + qty > MAX_PIECES) {
+      throw new Error(`Baris ${row}: total potongan maksimal ${MAX_PIECES} dan jumlah minimal 1.`);
+    }
+    for (let i=0;i<qty;i++) pieces.push({label,length,used:length+kerf,id:pieces.length+1});
+  }
+  if (!pieces.length) throw new Error('Tambahkan minimal satu baris kebutuhan potong.');
+  return {stock,kerf,pieces};
+}
+
+function greedy(pieces, stock) {
+  const bins = [];
+  for (const p of pieces) {
+    let bin = bins.find(item => item.left >= p.used);
+    if (!bin) {
+      bin = {left:stock,pieces:[]};
+      bins.push(bin);
+    }
+    bin.left -= p.used;
+    bin.pieces.push(p);
+  }
+  return bins;
+}
+
+function fit(pieces, stock, count, budget) {
+  const bins = Array.from({length:count},()=>({left:stock,pieces:[]}));
+  const impossible = new Set();
+  function place(depth) {
+    if (depth === pieces.length) return true;
+    if (budget.remaining <= 0) return null;
+    budget.remaining--;
+    const key = depth + ':' + bins.map(bin=>bin.left).sort((a,b)=>a-b).join(',');
+    if (impossible.has(key)) return false;
+    const piece = pieces[depth];
+    const tried = new Set();
+    for (const bin of bins) {
+      const capacity = bin.left;
+      if (capacity < piece.used || tried.has(capacity)) continue;
+      tried.add(capacity);
+      bin.left -= piece.used;
+      bin.pieces.push(piece);
+      const ok = place(depth+1);
+      if (ok) return true;
+      bin.pieces.pop();
+      bin.left = capacity;
+      if (ok === null) return null;
+    }
+    impossible.add(key);
+    return false;
+  }
+  const found = place(0);
+  return {found,bins:found ? bins : null};
+}
+
+function solve(model, limit=SEARCH_LIMIT) {
+  const {stock,kerf,pieces} = model;
+  const sorted = [...pieces].sort((a,b)=>b.used-a.used || a.id-b.id);
+  let bins = greedy(sorted,stock);
+  const initial = bins.length;
+  const consumed = sorted.reduce((sum,p)=>sum+p.used,0);
+  const lengthBound = Math.ceil(consumed/stock);
+  const bigBound = sorted.filter(p=>p.used*2>stock).length;
+  let lower = Math.max(lengthBound,bigBound);
+  const budget={remaining:limit};
+  while (lower < bins.length) {
+    const trial=fit(sorted,stock,lower,budget);
+    if (trial.found === null) break;
+    if (trial.found) bins=trial.bins;
+    else lower++;
+  }
+  return {stock,kerf,bins,initial,lower,optimal:lower===bins.length,nodes:limit-budget.remaining,
+    count:pieces.length,totalPieces:consumed-kerf*pieces.length,totalKerf:kerf*pieces.length,
+    totalLeft:bins.length*stock-consumed};
+}
+
+function toCsv(plan) {
+  const header='batang,urutan,nama,awal_mm,panjang_mm,kerf_mm,sisa_batang_mm,stok_mm,batas_bawah,status';
+  const lines = [];
+  for (const [i,bin] of plan.bins.entries()) {
+    let start=0;
+    for (const [j,p] of bin.pieces.entries()) {
+      lines.push([i+1,j+1,p.label,start,p.length,plan.kerf,bin.left,plan.stock,plan.lower,plan.optimal?'optimal':'belum_terbukti'].join(','));
+      start+=p.used;
+    }
+  }
+  return [header,...lines].join('\r\n')+'\r\n';
+}
+
+const $ = id => document.getElementById(id);
+const pretty = new Intl.NumberFormat('id-ID');
+const mm = value => pretty.format(value)+' mm';
+let plan = null;
+let busy = false;
+
+function reply(text, kind='info') {
+  $('notice').textContent=text;
+  $('notice').dataset.kind=kind;
+}
+function element(tag,text,cls) {
+  const node=document.createElement(tag);
+  if (text !== undefined) node.textContent=text;
+  if (cls) node.className=cls;
+  return node;
+}
+
+function viewPlan(result) {
+  $('empty').hidden=true;
+  $('results').hidden=false;
+  $('context').textContent=`${result.count} potongan · batang ${mm(result.stock)} · mata gergaji ${mm(result.kerf)} per potong`;
+  $('headline').textContent=`${result.bins.length} batang · ${result.optimal?'minimum terbukti':'rencana layak'}`;
+  const reduction = result.initial-result.bins.length;
+  $('proof').textContent=result.optimal
+    ? reduction ? `Metode susun cepat memakai ${result.initial} batang. Pencarian menemukan susunan dengan ${reduction} batang lebih sedikit.`
+      : 'Jumlah batang mencapai batas minimum model.'
+    : `Minimum ada di rentang ${result.lower}–${result.bins.length} batang. Batas pencarian tercapai.`;
+  $('total-pieces').textContent=mm(result.totalPieces);
+  $('total-kerf').textContent=mm(result.totalKerf);
+  $('total-left').textContent=mm(result.totalLeft);
+  $('plans').replaceChildren(...result.bins.map((bin,i)=>{
+    const row=element('li');
+    const details=element('details');
+    const summary=element('summary',`Batang ${i+1} · sisa ${mm(bin.left)}`);
+    details.open=true;
+    const bar=element('div',undefined,'diagram');
+    bar.setAttribute('role','img');
+    bar.setAttribute('aria-label',bin.pieces.map(p=>`${p.label} ${mm(p.length)}`).join(', ')+`; sisa ${mm(bin.left)}`);
+    const breakdown=element('p',undefined,'breakdown');
+    for (const [index,p] of bin.pieces.entries()) {
+      const segment=element('span',p.length/result.stock>0.09 ? pretty.format(p.length):'',
+        'segment '+(index%2?'odd':'even'));
+      segment.style.flex=`0 0 ${100*p.length/result.stock}%`;
+      segment.title=`${p.label} · ${mm(p.length)}`;
+      bar.append(segment);
+      if (result.kerf) {
+        const kerf=element('span',undefined,'slice');
+        kerf.style.flex=`0 0 ${100*result.kerf/result.stock}%`;
+        bar.append(kerf);
+      }
+      breakdown.append(element('span',`${p.label} ${mm(p.length)}`));
+    }
+    details.append(summary,bar,breakdown);
+    row.append(details);
+    return row;
+  }));
+}
+function locking(value) {
+  busy=value;
+  $('form').setAttribute('aria-busy',String(value));
+  for (const id of ['stock','kerf','pieces']) $(id).readOnly=value;
+  for (const id of ['run','sample']) $(id).disabled=value;
+  $('export').disabled=value || !plan;
+}
+
+async function calculate() {
+  if (busy) return;
+  const focus=document.activeElement;
+  const args=[$('stock').valueAsNumber,$('kerf').valueAsNumber,$('pieces').value];
+  locking(true);
+  reply('Menyusun potongan dan memeriksa jumlah batang…');
+  await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+  try {
+    const next=solve(parse(...args));
+    viewPlan(next);
+    plan=next;
+    reply('Rencana siap dilihat dan diunduh.');
+  } catch (error) {
+    reply(error.message + (plan?' Rencana sebelumnya tetap tersedia.':''),'error');
+  } finally {
+    locking(false);
+    if (focus instanceof HTMLElement && document.activeElement === document.body) focus.focus();
+  }
+}
+
+$('sample').addEventListener('click',()=>{
+  $('stock').value=SAMPLE.stock;
+  $('kerf').value=SAMPLE.kerf;
+  $('pieces').value=SAMPLE.text;
+  void calculate();
+});
+$('form').addEventListener('submit',event=>{
+  event.preventDefault();
+  void calculate();
+});
+$('form').addEventListener('input',()=>{
+  if (plan) reply('Input berubah. CSV masih mengikuti rencana terakhir.');
+});
+$('export').addEventListener('click',()=>{
+  if (busy || !plan) return;
+  const url=URL.createObjectURL(new Blob([toCsv(plan)],{type:'text/csv;charset=utf-8'}));
+  const link=element('a');
+  link.href=url;
+  link.download='susunpotong-rencana.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  reply('CSV rencana terakhir diunduh.');
+});
+</script>
+</body>
+</html>
